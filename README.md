@@ -1,123 +1,131 @@
-# MobiBox-JB-Sat10-v2 aka Soundklotz, Soundmops, Soundtrotz, Soundrocks
+# MobiBox-JB-Sat10-v2
 
-general Ideas: http://www.hifi-forum.de/viewthread-331-139.html#top
+Also known as: Soundklotz, Soundmops, Soundtrotz, Soundrocks
 
-## Amplifier 
+A portable PA speaker build based on the JB-Sat10-v2 design, with a DSP-tuned amplifier and battery power.
 
-2x TPA3116 
-https://de.aliexpress.com/item/4000099713796.html  
--cheap
--bluetooth integrated
+General background/discussion: http://www.hifi-forum.de/viewthread-331-139.html#top
+
+## Amplifier
+
+2x TPA3116 board: https://de.aliexpress.com/item/4000099713796.html
+
+- Cheap
+- Bluetooth built in
 
 ## Battery
 
-5s2p 18650 Lipo's with BMS ca. 7Ah
-- high output power
-- light
+5s2p 18650 Li-ion pack with BMS, roughly 7 Ah
 
-## DSP [ADAU1701](https://www.analog.com/media/en/technical-documentation/data-sheets/ADAU1701.pdf)
-- phone app called "Advanced Spectrum Analyzer" for tuning
+- High output power
+- Light weight
 
-write:  ./eeprog -f -16  -i epr.hex  -w 0x00 -t 5 /dev/i2c-1 0x50
-read:   ./eeprog -xf /dev/i2c-1 0x50 -16 -r 0x00:0x100
-read2:   i2cdump -y 1 0x50 i
+## DSP: ADAU1701
 
-Die normalen, analogen Ausgänge sind intern nur als DAC0, DAC1, etc. benannt. Auf dem Sure DSP sind diese wie folgt beschriftet: DAC0-OutR1, DAC1-OutL1, DAC2-OutR2, DAC3-OutL2. 
+Datasheet: [ADAU1701](https://www.analog.com/media/en/technical-documentation/data-sheets/ADAU1701.pdf)
 
-OutR2 -> DAC2
-OutR1 -> DAC0
+For tuning, use the phone app "Advanced Spectrum Analyzer".
 
-Pinout sure dsp: https://suredsp.ratz-it.de/images/e/ee/Pinbelegung_SureDSP_neu.png
-programmieren 2:
-https://www.richud.com/wiki/Rasberry_Pi_I2C_EEPROM_Program
-https://github.com/tat/eeprog/blob/master/eeprog.c
+### EEPROM read/write commands
 
+```
+write: ./eeprog -f -16 -i epr.hex -w 0x00 -t 5 /dev/i2c-1 0x50
+read:  ./eeprog -xf /dev/i2c-1 0x50 -16 -r 0x00:0x100
+read2: i2cdump -y 1 0x50 i
+```
 
-ADC0 & ADC1 18 kOhm & 47 μF capacitor audio input: 
-The external resistor connected to ADC_RES sets the full-scale
-current input of the ADCs. The full range of the ADC inputs is
-100 µA rms with an external 18 kΩ resistor on ADC_RES (20 kΩ
-total, because it is in series with the internal 2 kΩ). The only
-reason to change the ADC_RES resistor is if a sampling rate
-other than 48 kHz is used.
-For these three resistors, a 1% tolerance is
-recommended.
+### Output pin mapping
 
-. The 47 μF capacitors are
-used to ac-couple the signals so that the inputs are biased at 1.5 V
+The analog outputs are internally named DAC0, DAC1, etc. On the Sure DSP board, they're labeled DAC0-OutR1, DAC1-OutL1, DAC2-OutR2, DAC3-OutL2.
 
-DAC0 - ADC3 560 Ohm & 47 μF ac-couple-capacitor & 5,6nF low pass(50 kHz -3dB) audio output:
+So:
+- OutR2 -> DAC2
+- OutR1 -> DAC0
 
-### programming:  
+### Programming references
 
-https://www.360customs.de/2015/01/sigmadsp-programmieren-sigma-studio-adau17011401a-eeprom-standalone-self-boot/  
-https://ez.analog.com/dsp/sigmadsp/f/q-a/65081/adau1701-not-programming
-https://suredsp.ratz-it.de/index.php?title=Treiber_installieren
+- Sure DSP pinout: https://suredsp.ratz-it.de/images/e/ee/Pinbelegung_SureDSP_neu.png
+- EEPROM programming guide (Raspberry Pi): https://www.richud.com/wiki/Rasberry_Pi_I2C_EEPROM_Program
+- eeprog source: https://github.com/tat/eeprog/blob/master/eeprog.c
+- SigmaStudio standalone/self-boot EEPROM programming: https://www.360customs.de/2015/01/sigmadsp-programmieren-sigma-studio-adau17011401a-eeprom-standalone-self-boot/
+- ADAU1701 not programming (forum thread): https://ez.analog.com/dsp/sigmadsp/f/q-a/65081/adau1701-not-programming
+- Driver installation: https://suredsp.ratz-it.de/index.php?title=Treiber_installieren
 
-programm using raspberry pi and [this](https://www.richud.com/wiki/Rasberry_Pi_I2C_EEPROM_Program) guide
-1.check: sudo i2cdetect -y 1     ->e.g 0x50
-2.read: i2cdump -y 0 0x50 i 
-3.write: ./eeprog -f -8 -i hex.file -w 0x00 -t 5 /dev/i2c-1 0x50
+Programming steps using a Raspberry Pi (see [guide](https://www.richud.com/wiki/Rasberry_Pi_I2C_EEPROM_Program)):
 
-### audio-filters/effects:
+1. Check the device address: `sudo i2cdetect -y 1` (typically shows `0x50`)
+2. Read: `i2cdump -y 0 0x50 i`
+3. Write: `./eeprog -f -8 -i hex.file -w 0x00 -t 5 /dev/i2c-1 0x50`
 
-[Psychoakustik & Psychoakustik-Effekte](https://curdt.home.hdm-stuttgart.de/PDF/Psychoakustik_und_Psychoakustik_Effekte.pdf)
-https://ez.analog.com/dsp/sigmadsp/f/q-a/65338/dynamic-bass-boost-basics
-https://wiki.analog.com/resources/tools-software/sigmastudio/toolbox/adialgorithms/automaticspeakereq
-https://eclipseaudio.com/fir-filter-guide/
+### Audio input (ADC0 & ADC1): 18 kΩ resistor + 47 µF capacitor
 
-## PA-box reference [JB-Sat10-v2](https://www.lautsprecherforum.eu/viewtopic.php?t=4907)  
- 
-<img src="https://www.lautsprecherforum.eu/images/files/x_id_high_3_1967.jpg" alt="drawing" width="200"/> 
+The resistor on ADC_RES sets the full-scale input current of the ADCs. With an 18 kΩ external resistor (20 kΩ total, including the internal 2 kΩ), the full input range is 100 µA rms at the default 48 kHz sampling rate. Use 1% tolerance resistors. Only change ADC_RES if you're using a sampling rate other than 48 kHz.
 
-- Faital 10FE200 / Sica z009442 +Q07032B)  
-- 96dB 1W/1m  
-- 118dB (121dB Max / 124dB Peak) 
-- 165W rms  
-- 80Hz - 20,3kHz  
-- 75x50°
+The 47 µF capacitors AC-couple the input signal so it's biased at 1.5 V.
 
-changes:  
+### Audio output (DAC0 -> ADC3): 560 Ω + 47 µF AC-couple capacitor + 5.6 nF low-pass (-3dB at 50 kHz)
 
-- 4 Ohm Faital 10FE200 to get more power out of the TPA3116
-- BR-Box for higher bass efficency
+### Audio filters and effects
 
-### Faital 10FE200 
-  
-- cheap PA-chassis
-- high soundpreassurelevel & efficency
-- light 10" (2.2 kg) for a ferrit-magnet chassis
+- [Psychoacoustics and psychoacoustic effects (PDF)](https://curdt.home.hdm-stuttgart.de/PDF/Psychoakustik_und_Psychoakustik_Effekte.pdf)
+- Dynamic bass boost basics: https://ez.analog.com/dsp/sigmadsp/f/q-a/65338/dynamic-bass-boost-basics
+- Automatic speaker EQ: https://wiki.analog.com/resources/tools-software/sigmastudio/toolbox/adialgorithms/automaticspeakereq
+- FIR filter guide: https://eclipseaudio.com/fir-filter-guide/
+
+## PA box: JB-Sat10-v2
+
+Reference design: https://www.lautsprecherforum.eu/viewtopic.php?t=4907
+
+<img src="https://www.lautsprecherforum.eu/images/files/x_id_high_3_1967.jpg" alt="drawing" width="200"/>
+
+**Stock specs:**
+
+- Drivers: Faital 10FE200 / Sica Z009442 + Q07032B
+- Sensitivity: 96 dB (1W/1m)
+- Max SPL: 118 dB (121 dB max / 124 dB peak)
+- Power: 165 W rms
+- Frequency range: 80 Hz - 20.3 kHz
+- Dispersion: 75x50 degrees
+
+**Changes made in this build:**
+
+- Switched to the 4 Ohm Faital 10FE200 to get more power out of the TPA3116
+- Bass-reflex enclosure for higher bass efficiency
+
+### Faital 10FE200
+
+- Cheap PA driver
+- High SPL and efficiency
+- Light: 2.2 kg for a ferrite-magnet driver, 10"
 - 4 Ohm
 
-things to think about:  
-- Q_ts 0.54 not optimal for Bassreflex, but EPB of 105  
-- needs bassboost for Fullrange use -> DSP
+Things to consider:
+- Q_ts of 0.54 isn't ideal for bass-reflex, but EBP is 105
+- Needs bass boost via DSP for fullrange use
 
-alternative bassdrivers: [loudspeakerdatabase](http://www.loudspeakerdatabase.com/search/type=Subwoofer,Woofer,Mid_Bass,Mid-range,Full-range/8.0_size_in_12.0/1_z_4/100_pw_500/94.0_spl_118.0/9_fs_70/0.13_qts_0.70/sort=-spl)
+Alternative bass drivers: [loudspeakerdatabase search](http://www.loudspeakerdatabase.com/search/type=Subwoofer,Woofer,Mid_Bass,Mid-range,Full-range/8.0_size_in_12.0/1_z_4/100_pw_500/94.0_spl_118.0/9_fs_70/0.13_qts_0.70/sort=-spl)
 
-### Sica z009442 + Q07032B
+### Sica Z009442 + Q07032B
 
 - 1" PA tweeter horn
 - 8 Ohm
 
 ## Box
 
-### dimensions
-- 32*30*42cm outside messure  
-- sandwich poplar plywood structure-> 6mm plywood, ~0.2mm PU, 6mm plywood  
-	- idea: https://youtu.be/EEh01PX-q9I?t=2532 but flexibel 2k-PU is used -> cheaper than Decidamp
-	- stiff
-	- sounddamping
-	- light (ca. 3kg wood for the hole boy)
+### Dimensions
 
-### Bassreflex
+- 32 x 30 x 42 cm (outside measurements)
+- Sandwich structure: 6mm poplar plywood, ~0.2mm flexible 2K PU, 6mm plywood
+  - Idea based on [this video](https://youtu.be/EEh01PX-q9I?t=2532), but using flexible 2K PU instead of Decidamp (cheaper)
+  - Stiff
+  - Sound-damping
+  - Light: about 3 kg of wood for the whole enclosure
 
-The chassis is relieved of stress near the tuning frequency, but below that the housing no longer represents resistance and the diaphragm deflection is significantly higher
-->variable bassboost - strong bass for low volume and weak bass for higher volume
+### Bass-reflex design
 
-## Boxsim Simulation
+Near the tuning frequency, the cabinet relieves stress on the driver. Below that frequency, the enclosure no longer offers resistance and cone movement increases significantly. This gives a variable bass boost: strong bass at low volume, weaker bass at higher volume.
+
+## Boxsim simulation
 
 ![SPL](Simulation/SPL.jpg)
 ![Richtcharakteristik](Simulation/Richtcharakteristik.jpg)
-
-
