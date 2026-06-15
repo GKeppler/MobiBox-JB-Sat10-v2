@@ -1,6 +1,6 @@
-# MobiBox-JB-Sat10-v2 aka Soundklotz, Soundmops, Soundtrotz, Soundrocks
+# MobiBox-JB-Sat10-v2
 
-Welcome to the beautiful README of MobiBox-JB-Sat10-v2, also known as Soundklotz, Soundmops, Soundtrotz, Soundrocks. It is a affortable DIY battery powered bluetooth speaker.
+Welcome to the README of MobiBox-JB-Sat10-v2, also known as Soundklotz, Soundmops, Soundtrotz, Soundrocks. It is a affortable DIY battery powered bluetooth speaker.
 This document will guide you through the various components and features of this project.
 General Ideas: http://www.hifi-forum.de/viewthread-331-139.html#top
 
@@ -37,36 +37,40 @@ ACTIV Energy Li-Ion Akku 20/40V 5,0Ah / 2,5Ah 90Wh are used. Those are normaly u
 ![Battery](images/activ_energy_battery.jpg)
 
 
-## PA-box reference [JB-Sat10-v2](https://www.lautsprecherforum.eu/viewtopic.php?t=4907)  
- 
-<img src="https://www.lautsprecherforum.eu/images/files/x_id_high_3_1967.jpg" alt="drawing" width="200"/> 
+## PA box: JB-Sat10-v2
 
-- Faital 10FE200 / Sica z009442 +Q07032B)  
-- 96dB 1W/1m  
-- 118dB (121dB Max / 124dB Peak) 
-- 165W rms  
-- 80Hz - 20,3kHz  
-- 75x50°
+Reference design: https://www.lautsprecherforum.eu/viewtopic.php?t=4907
 
-changes:  
+<img src="https://www.lautsprecherforum.eu/images/files/x_id_high_3_1967.jpg" alt="drawing" width="200"/>
 
-- 4 Ohm Faital 10FE200 to get more power out of the TPA3116
-- BR-Box for higher bass efficency
+**Stock specs:**
 
-### Faital 10FE200 
-  
-- cheap PA-chassis
-- high soundpreassurelevel & efficency
-- light 10" (2.2 kg) for a ferrit-magnet chassis
+- Drivers: Faital 10FE200 / Sica Z009442 + Q07032B
+- Sensitivity: 96 dB (1W/1m)
+- Max SPL: 118 dB (121 dB max / 124 dB peak)
+- Power: 165 W rms
+- Frequency range: 80 Hz - 20.3 kHz
+- Dispersion: 75x50 degrees
+
+**Changes made in this build:**
+
+- Switched to the 4 Ohm Faital 10FE200 to get more power out of the TPA3116
+- Bass-reflex enclosure for higher bass efficiency
+
+### Faital 10FE200
+
+- Cheap PA driver
+- High SPL and efficiency
+- Light: 2.2 kg for a ferrite-magnet driver, 10"
 - 4 Ohm
 
-things to think about:  
-- Q_ts 0.54 not optimal for Bassreflex, but EPB of 105  
-- needs bassboost for Fullrange use -> DSP
+Things to consider:
+- Q_ts of 0.54 isn't ideal for bass-reflex, but EBP is 105
+- Needs bass boost via DSP for fullrange use
 
-alternative bassdrivers: [loudspeakerdatabase](http://www.loudspeakerdatabase.com/search/type=Subwoofer,Woofer,Mid_Bass,Mid-range,Full-range/8.0_size_in_12.0/1_z_4/100_pw_500/94.0_spl_118.0/9_fs_70/0.13_qts_0.70/sort=-spl)
+Alternative bass drivers: [loudspeakerdatabase search](http://www.loudspeakerdatabase.com/search/type=Subwoofer,Woofer,Mid_Bass,Mid-range,Full-range/8.0_size_in_12.0/1_z_4/100_pw_500/94.0_spl_118.0/9_fs_70/0.13_qts_0.70/sort=-spl)
 
-### Sica z009442 + Q07032B
+### Sica Z009442 + Q07032B
 
 - 1" PA tweeter horn
 - 8 Ohm
@@ -81,14 +85,18 @@ alternative bassdrivers: [loudspeakerdatabase](http://www.loudspeakerdatabase.co
 	- sounddamping
 	- light (ca. 3kg wood for the hole boy)
 
-### Bassreflex
+- 32 x 30 x 42 cm (outside measurements)
+- Sandwich structure: 6mm poplar plywood, ~0.2mm flexible 2K PU, 6mm plywood
+  - Idea based on [this video](https://youtu.be/EEh01PX-q9I?t=2532), but using flexible 2K PU instead of Decidamp (cheaper)
+  - Stiff
+  - Sound-damping
+  - Light: about 3 kg of wood for the whole enclosure
 
-The chassis is relieved of stress near the tuning frequency, but below that the housing no longer represents resistance and the diaphragm deflection is significantly higher
-->variable bassboost - strong bass for low volume and weak bass for higher volume
+### Bass-reflex design
 
-## Boxsim Simulation
+Near the tuning frequency, the cabinet relieves stress on the driver. Below that frequency, the enclosure no longer offers resistance and cone movement increases significantly. This gives a variable bass boost: strong bass at low volume, weaker bass at higher volume.
+
+## Boxsim simulation
 
 ![SPL](Simulation/SPL.jpg)
 ![Richtcharakteristik](Simulation/Richtcharakteristik.jpg)
-
-
